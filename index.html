@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
 <meta name="description" content="孫聖軒醫師 Dr. Steven Sun — 明利牙醫診所門診時間、診療項目與預約電話">
 <link rel="icon" href="data:,">
 <title>孫聖軒醫師｜明利牙醫診所</title>
@@ -12,22 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light dark;
-  --bg:#eef2f3; --card:#ffffff; --ink:#2f4656; --ink2:#5d7282; --muted:#8aa0ad;
-  --accent:#405a6b; --accent-deep:#314856; --soft:#f3f7f7; --line:#e3ebee;
-  --green:#1f7a55; --green-bg:#e6f4ec; --amber:#9a6414; --amber-bg:#fdf1dc;
-  --today:#eaf2f6; --shadow:0 18px 50px rgba(47,70,86,.14);
-  --hover:#e2edf1; --hover-ring:#c3d6df; --svc-lit:#0e7569;
+  color-scheme:light;
+  --bg:#ffffff; --card:#fffcf5; --ink:#5a4230; --ink2:#7f6147; --muted:#947354;
+  --accent:#8f6339; --accent-deep:#734c2c; --soft:#faf3e3; --line:#ecdcbf;
+  --btn:#7c4f2a; /* 主要按鈕維持原棕色，不隨整體淡化（與明利牙醫診所色票一致） */
+  --green:#4f7a3a; --green-bg:#f2f3e2; --amber:#a36c1d; --amber-bg:#fbf1da;
+  --today:#f7e8c8; --shadow:0 18px 50px rgba(115,76,44,.13);
+  --hover:#f8ecd2; --hover-ring:#dec096; --svc-lit:#b26e20;
   --radius:28px;
-}
-@media (prefers-color-scheme:dark){
-  :root{
-    --bg:#10181d; --card:#1a242c; --ink:#e8f0f4; --ink2:#b7c8d2; --muted:#8299a7;
-    --accent:#7fa6bc; --accent-deep:#a8c8da; --soft:#212f39; --line:#2c3d48;
-    --green:#5fd3a3; --green-bg:#17352a; --amber:#f0bc66; --amber-bg:#3a2d16;
-    --today:#243947; --shadow:0 18px 50px rgba(0,0,0,.45);
-    --hover:#2b4253; --hover-ring:#3d5a6e; --svc-lit:#4fd8c4;
-  }
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -40,7 +32,7 @@ body{
 button{font:inherit;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 .wrap{max-width:560px;margin:0 auto}
-.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 22px 26px;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:34px 22px 26px;overflow:hidden}
 @media(min-width:640px){body{padding-top:36px}.card{padding:44px 40px 32px}}
 
 /* hero */
@@ -48,7 +40,7 @@ a{color:inherit}
 .avatar{
   width:140px;height:140px;margin:0 auto 18px;border-radius:50%;overflow:hidden;
   background:var(--soft);
-  box-shadow:0 10px 26px rgba(64,90,107,.28), 0 0 0 6px var(--card), 0 0 0 7px var(--line);
+  box-shadow:0 10px 26px rgba(143,99,57,.24), 0 0 0 6px var(--card), 0 0 0 7px var(--line);
 }
 .avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 12%}
 h1{font-family:"Noto Serif TC",serif;font-size:32px;font-weight:900;letter-spacing:.06em;margin:0}
@@ -94,7 +86,7 @@ h1 .title{font-size:24px}
 .svc{border:0;background:transparent;color:var(--ink2);border-radius:14px;padding:12px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:13px;font-weight:500;min-height:88px;transition:background .15s ease,box-shadow .15s ease,transform .15s ease,color .15s ease}
 .svc svg{width:34px;height:34px;color:var(--accent);stroke-width:1.4;transition:color .15s ease,filter .15s ease,transform .15s ease}
 /* 游標移過去亮起（與柯宛廷醫師頁同等強度）：底色明顯浮現＋描邊、
-   圖示轉青綠色發亮、文字加深加粗；不加 hover 媒體查詢限制，
+   圖示轉焦糖棕色發亮、文字加深加粗；不加 hover 媒體查詢限制，
    避免混合型裝置（觸控筆電/平板接滑鼠）判定 hover:none 而不觸發 */
 .svc:hover,.svc:focus-visible{
   background:var(--hover);color:var(--accent-deep);font-weight:700;
@@ -147,10 +139,9 @@ h1 .title{font-size:24px}
 /* footer */
 .call{
   width:100%;margin-top:30px;border:0;border-radius:14px;padding:16px;
-  background:var(--accent);color:#fff;font-size:17px;font-weight:900;letter-spacing:.04em;
-  display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(64,90,107,.3);
+  background:var(--btn);color:#fff;font-size:17px;font-weight:900;letter-spacing:.04em;
+  display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 10px 24px rgba(124,79,42,.3);
 }
-@media(prefers-color-scheme:dark){.call{background:#3d5a6d;color:#fff}}
 .call svg{width:20px;height:20px}
 .addr{display:block;text-align:center;margin-top:18px;text-decoration:none;padding:8px}
 .addr b{display:block;font-size:15px;color:var(--accent-deep)}
@@ -169,13 +160,12 @@ h1 .title{font-size:24px}
   min-height:50px;border-radius:13px;display:flex;align-items:center;justify-content:center;gap:7px;
   font-weight:900;font-size:15px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 4px;
 }
-.bar .primary{background:var(--accent);border-color:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.bar .primary{background:#3d5a6d}}
+.bar .primary{background:var(--btn);border-color:var(--btn);color:#fff}
 .bar svg{width:18px;height:18px;flex:none}
 
 /* sheet / modal */
 .overlay{
-  position:fixed;inset:0;background:rgba(24,38,48,.55);z-index:40;
+  position:fixed;inset:0;background:rgba(82,60,40,.45);z-index:40;
   display:none;align-items:flex-end;justify-content:center;
 }
 .overlay.open{display:flex}
@@ -200,8 +190,7 @@ h1 .title{font-size:24px}
   min-height:54px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:9px;
   font-weight:900;font-size:16px;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:12px;
 }
-.actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
-@media(prefers-color-scheme:dark){.actions .primary{background:#3d5a6d}}
+.actions .primary{background:var(--btn);border-color:var(--btn);color:#fff}
 .actions svg{width:19px;height:19px}
 .copied{text-align:center;color:var(--green);font-weight:700;font-size:14px;min-height:22px;margin:10px 0 0}
 .daylist{margin-top:16px;border:1px solid var(--line);border-radius:16px;overflow:hidden;font-variant-numeric:tabular-nums}
@@ -219,10 +208,81 @@ h1 .title{font-size:24px}
 .svc-body p{margin:0 0 12px}
 .svc-body ul{margin:0;padding-left:20px;display:grid;gap:6px}
 .note{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink2);margin-top:16px}
+
+/* 休診通知彈窗（notice.json 驅動，置中卡片） */
+.notice-overlay{
+  position:fixed;inset:0;background:rgba(82,60,40,.5);z-index:60;
+  display:none;align-items:center;justify-content:center;
+  padding:20px 16px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+}
+.notice-overlay.open{display:flex}
+.notice-card{
+  position:relative;background:var(--card);color:var(--ink);
+  width:min(420px,100%);max-height:88dvh;overflow:auto;
+  border:1px solid var(--line);border-radius:24px;
+  padding:30px 26px 24px;text-align:center;
+  box-shadow:0 24px 60px rgba(82,60,40,.28);
+  animation:notice-in .24s ease-out;
+}
+@keyframes notice-in{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.notice-card{animation:none}}
+.notice-icon{
+  width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
+  background:var(--amber-bg);color:var(--amber);
+  display:flex;align-items:center;justify-content:center;
+}
+.notice-icon svg{width:28px;height:28px}
+.notice-card.urgent .notice-icon{background:#fbe9e4;color:#b23a2a}
+.notice-card h2{
+  font-family:"Noto Serif TC",serif;font-size:24px;font-weight:900;
+  letter-spacing:.08em;margin:0 0 12px;color:var(--accent-deep);
+}
+.notice-card.urgent h2{color:#b23a2a}
+.notice-body{margin:0;color:var(--ink2);font-size:16px;line-height:1.75;white-space:pre-line}
+.notice-ok{
+  width:100%;margin-top:22px;border:0;border-radius:14px;padding:15px;
+  background:var(--btn);color:#fff;font-size:16px;font-weight:900;letter-spacing:.06em;
+  box-shadow:0 10px 24px rgba(124,79,42,.3);
+}
+.notice-ok:active{transform:scale(.99)}
+.notice-close{
+  position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;
+  border:0;background:transparent;color:var(--muted);font-size:22px;line-height:1;
+}
+
+/* 公告橫幅：公告生效期間常駐頁面頂部，彈窗關掉後點橫幅可重看 */
+.notice-banner{
+  width:100%;display:flex;align-items:center;gap:11px;text-align:left;
+  background:var(--amber-bg);border:1px solid var(--line);border-radius:16px;
+  padding:12px 16px;margin:0 0 14px;color:var(--ink);
+  box-shadow:0 8px 24px rgba(115,76,44,.10);
+}
+.notice-banner[hidden]{display:none}
+.notice-banner:active{transform:scale(.99)}
+.notice-banner .nb-icon{
+  flex:none;width:36px;height:36px;border-radius:50%;
+  background:var(--card);color:var(--amber);
+  display:flex;align-items:center;justify-content:center;
+}
+.notice-banner .nb-icon svg{width:19px;height:19px}
+.notice-banner .nb-text{flex:1;min-width:0}
+.notice-banner .nb-text b{display:block;font-size:15px;color:var(--accent-deep);letter-spacing:.04em}
+.notice-banner .nb-text span{display:block;font-size:14px;color:var(--ink2);line-height:1.45}
+.notice-banner .nb-more{flex:none;font-size:13px;font-weight:900;color:var(--accent-deep);white-space:nowrap}
+.notice-banner.urgent{background:#fbe9e4}
+.notice-banner.urgent .nb-icon{color:#b23a2a}
+.notice-banner.urgent .nb-text b,.notice-banner.urgent .nb-more{color:#b23a2a}
 </style>
 </head>
 <body>
 <main class="wrap">
+  <button type="button" class="notice-banner" id="noticeBanner" hidden aria-label="查看公告詳情">
+    <span class="nb-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+    </span>
+    <span class="nb-text"><b id="nbTitle"></b><span id="nbBody"></span></span>
+    <span class="nb-more">詳情 ›</span>
+  </button>
   <article class="card">
     <header class="hero">
       <div class="avatar">
@@ -324,6 +384,18 @@ h1 .title{font-size:24px}
   </div>
 </div>
 
+<div class="notice-overlay" id="noticeOverlay" role="alertdialog" aria-modal="true" aria-labelledby="noticeTitle" aria-describedby="noticeBody">
+  <div class="notice-card" id="noticeCard">
+    <button type="button" class="notice-close" id="noticeClose" aria-label="關閉通知">×</button>
+    <div class="notice-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9Z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+    </div>
+    <h2 id="noticeTitle"></h2>
+    <p class="notice-body" id="noticeBody"></p>
+    <button type="button" class="notice-ok" id="noticeOk">知道了</button>
+  </div>
+</div>
+
 <script>
 var PHONE_DISPLAY = "06-6525716";
 var PHONE_TEL = "tel:+88666525716";
@@ -402,6 +474,7 @@ function renderToday(){
       title.textContent="今天"+DAYS_FULL[NOW.dayIdx]+" · 有診";
       detail.innerHTML='<span class="next-label">下一診</span><span class="next-content">'+dateStr+" "+nxt.period.name+" "+nxt.period.time+"。</span>";
     }else{
+      box.classList.add("off");
       title.textContent="今天"+DAYS_FULL[NOW.dayIdx]+" · 今日診次已結束";
       detail.innerHTML='<span class="next-label">下一診</span><span class="next-content">'+fmtDate(nxt.add)+"（"+DAYS_FULL[nxt.idx]+"）"+nxt.period.name+" "+nxt.period.time+"。</span>";
     }
@@ -536,9 +609,118 @@ document.getElementById("mapQuick").addEventListener("click",function(){
   window.open(MAP_URL,"_blank","noopener");
 });
 
+
+/* ---- 休診通知彈窗 ----
+   通知只以 notice.json 為準，index.html 不內嵌任何備份公告。
+   頁面開啟時抓 notice 設定（加時間戳防快取）：先找 data:application/json;base64,ewogICJpZCI6ICIyMDI2LTEyLTI0LWNsb3NlZCIsCiAgImVuYWJsZWQiOiB0cnVlLAogICJ0aXRsZSI6ICLkvJHoqLrlhazlkYoiLAogICJib2R5IjogIjIwMjYvMTIvMjQgKOWbmynoh7MgMjAyNi8xMi8yNSAo5LqUKeS8keiouu+8jOmAoOaIkOS4jeS+v+aVrOiri+imi+irkuOAglxu5aaC6ZyA6aCQ57SE77yM6KuL5pa86ZaA6Ki65pmC6ZaT5L6G6Zu7IDA2LTY1MjU3MTbjgIIiLAogICJzdGFydCI6ICIyMDI2LTEyLTE4VDAwOjAwOjAwKzA4OjAwIiwKICAiZW5kIjogIjIwMjYtMTItMjVUMjM6NTk6NTkrMDg6MDAiLAogICJzY29wZSI6ICJhbGwiLAogICJsZXZlbCI6ICJub3JtYWwiCn0K
+   （Space 實際供應的位置），再找同目錄 notice.json（Vercel 部署時
+   放在 index.html 旁邊）；讀不到、為空或過期就完全不跳彈窗，
+   頁面照常顯示，不影響其他功能。
+   改通知只要改 notice.json：enabled 開關、title/body 內文、
+   start/end 生效起訖（ISO 時間，含 +08:00；startsAt/endsAt 亦可）、
+   scope 適用對象（all=全診所、sun=只限孫聖軒醫師頁）、
+   level 重要程度（normal=米棕、urgent=紅色）。換一則新通知請換新的 id，
+   按過「知道了」的人才會再看到。
+   彈窗只自動跳一次；公告生效期間頁面頂部另有常駐橫幅
+   （標題＋內文第一行），病人關掉彈窗後點橫幅可重看全文，
+   公告過期橫幅自動消失。
+   預覽：網址加 ?notice=demo，用 notice.json 內容強制顯示
+   （不受生效期間與已讀紀錄限制；讀不到 notice.json 則不顯示）。 */
+var NOTICE_READ_KEY = "mingli-notice-read-id";
+
+function noticeIsDemo(){
+  try{ return new URLSearchParams(window.location.search).get("notice")==="demo"; }
+  catch(e){ return false; }
+}
+function noticeAlreadyRead(id){
+  try{ return window.localStorage.getItem(NOTICE_READ_KEY)===id; }
+  catch(e){ return false; }
+}
+function noticeMarkRead(id){
+  try{ window.localStorage.setItem(NOTICE_READ_KEY,id); }catch(e){}
+}
+function noticeValid(n){
+  return !!(n && typeof n.id==="string" && n.id &&
+            typeof n.title==="string" && n.title &&
+            typeof n.body==="string" && n.body);
+}
+function noticeActive(n){
+  if(!noticeValid(n) || n.enabled===false) return false;
+  if(n.scope && n.scope!=="all" && n.scope!=="sun") return false;
+  var now=Date.now();
+  var startRaw=n.start||n.startsAt, endRaw=n.end||n.endsAt;
+  var start=startRaw?Date.parse(startRaw):NaN;
+  var end=endRaw?Date.parse(endRaw):NaN;
+  if(!isNaN(start) && now<start) return false;
+  if(!isNaN(end) && now>end) return false;
+  return true;
+}
+function showNotice(n){
+  var ov=document.getElementById("noticeOverlay");
+  var card=document.getElementById("noticeCard");
+  var opener=document.activeElement;
+  document.getElementById("noticeTitle").textContent=n.title;
+  document.getElementById("noticeBody").textContent=n.body;
+  card.classList.toggle("urgent", n.level==="urgent");
+  ov.classList.add("open");
+  document.body.style.overflow="hidden";
+  document.getElementById("noticeOk").focus();
+  function dismiss(){
+    noticeMarkRead(n.id);
+    ov.classList.remove("open");
+    document.body.style.overflow="";
+    document.removeEventListener("keydown",onKey);
+    if(opener&&opener.focus&&opener!==document.body) opener.focus();
+  }
+  function onKey(e){
+    if(e.key==="Escape"){ dismiss(); return; }
+    if(e.key==="Tab"){
+      var focusables=[document.getElementById("noticeClose"),document.getElementById("noticeOk")];
+      var idx=focusables.indexOf(document.activeElement);
+      e.preventDefault();
+      var next=e.shiftKey?(idx<=0?focusables.length-1:idx-1):(idx===focusables.length-1?0:idx+1);
+      focusables[next].focus();
+    }
+  }
+  document.getElementById("noticeOk").onclick=dismiss;
+  document.getElementById("noticeClose").onclick=dismiss;
+  ov.onclick=function(e){ if(e.target===ov) dismiss(); };
+  document.addEventListener("keydown",onKey);
+}
+function renderNoticeBanner(n){
+  var banner=document.getElementById("noticeBanner");
+  document.getElementById("nbTitle").textContent=n.title;
+  document.getElementById("nbBody").textContent=String(n.body).split("\n")[0];
+  banner.classList.toggle("urgent", n.level==="urgent");
+  banner.hidden=false;
+  banner.onclick=function(){ showNotice(n); };
+}
+function maybeShowNotice(n){
+  if(!noticeValid(n)) return;
+  if(noticeIsDemo()){ renderNoticeBanner(n); showNotice(n); return; }
+  if(!noticeActive(n)) return;
+  renderNoticeBanner(n);
+  if(!noticeAlreadyRead(n.id)) showNotice(n);
+}
+function initNotice(){
+  var urls=["data:application/json;base64,ewogICJpZCI6ICIyMDI2LTEyLTI0LWNsb3NlZCIsCiAgImVuYWJsZWQiOiB0cnVlLAogICJ0aXRsZSI6ICLkvJHoqLrlhazlkYoiLAogICJib2R5IjogIjIwMjYvMTIvMjQgKOWbmynoh7MgMjAyNi8xMi8yNSAo5LqUKeS8keiouu+8jOmAoOaIkOS4jeS+v+aVrOiri+imi+irkuOAglxu5aaC6ZyA6aCQ57SE77yM6KuL5pa86ZaA6Ki65pmC6ZaT5L6G6Zu7IDA2LTY1MjU3MTbjgIIiLAogICJzdGFydCI6ICIyMDI2LTEyLTE4VDAwOjAwOjAwKzA4OjAwIiwKICAiZW5kIjogIjIwMjYtMTItMjVUMjM6NTk6NTkrMDg6MDAiLAogICJzY29wZSI6ICJhbGwiLAogICJsZXZlbCI6ICJub3JtYWwiCn0K","notice.json"];
+  var bust="?t="+Date.now();
+  function tryFetch(i){
+    if(i>=urls.length || typeof fetch!=="function") return;
+    fetch(urls[i]+bust,{cache:"no-store"}).then(function(r){
+      if(!r.ok) throw new Error("notice fetch "+r.status);
+      return r.json();
+    }).then(function(n){
+      if(noticeValid(n)) maybeShowNotice(n); else tryFetch(i+1);
+    }).catch(function(){ tryFetch(i+1); });
+  }
+  tryFetch(0);
+}
+
 renderToday();
 renderTable();
 renderServices();
+initNotice();
 </script>
 </body>
 </html>
